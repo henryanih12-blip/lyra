@@ -604,6 +604,17 @@ h3{font-weight:700}
   <div class="eyebrow">Weekly replay</div><h2>Your story, week by week</h2>
   <p class="sub">A new chapter every Sunday at 5:33 PM. It covers what rose, what faded, your new discoveries and a mission for next week. Every week gets its own look.</p>
   <article class="liner">
+    <div class="lsleeve" style="background:conic-gradient(from 140deg at 70% 30%,#2fd3bd,#1f0f50,#9d7bff,#093c4f,#2fd3bd);color:#fff"><span>Week 2 · 29 Nov 2026</span><b>02</b><span>The full picture</span></div>
+    <div class="ltext">
+      <h3>The archive and the everyday</h3>
+      <p>This week your whole Apple Music came in: 5 playlists and 717 different songs. The real split is R&amp;B and soul 51%, melodic trap 24%, UK rap 18% and Afrobeats 7%.</p>
+      <p>The numbers tell two stories. R&amp;B Classics is your archive, 356 songs from Aaliyah to 702. Favourite Songs is your everyday, and that one leans on melodic trap and UK rap, with 272 of its 307 songs coming from those two worlds.</p>
+      <p>The strongest thread is the London underground. 29 songs live in more than one playlist, and most of them are UK: Lkay80m, Loyal DTM, Hzino, Figs0. Those are the songs you keep coming back to, not just saving.</p>
+      <div class="pills"><span class="pill" style="color:var(--teal)">Artist of the week: Lkay80m</span><span class="pill" style="color:var(--violet)">Song of the week: Real Love 14% by Figs0</span><span class="pill" style="color:var(--gold)">Smallest world: Afrobeats 7%</span><span class="pill" style="color:var(--rose)">Diversity: 4 of 4 worlds</span></div>
+      <p class="note" style="margin-top:12px"><b>Next week's mission:</b> grow your Afro side. Try Asake's Lonely At The Top, Rema's Calm Down and Tems's Me &amp; U, then rate them in Lyra.</p>
+    </div>
+  </article>
+  <article class="liner">
     <div class="lsleeve"><span>Week 1 · 25 Nov 2026</span><b>01</b><span>The baseline</span></div>
     <div class="ltext">
       <h3>Four worlds, one heartbeat</h3>
@@ -620,7 +631,7 @@ h3{font-weight:700}
     <div class="card"><h3>Fatigue detector</h3><div id="fat" class="note">Nothing wearing thin yet. Songs you mark "another chance later" or "only in moods" show up here.</div></div>
   </div>
   <div class="g2">
-    <div class="card"><h3>Taste evolution</h3><div class="fig"><svg id="evo"></svg></div><p class="note">One point so far. The line grows every week as your listening comes in.</p></div>
+    <div class="card"><h3>Taste evolution</h3><div class="fig"><svg id="evo"></svg></div><p class="note">Week 1 was a small sample. Week 2 is your full library of 717 songs, so this is the true starting line.</p></div>
     <div class="card"><h3>Coming in each chapter</h3><ul style="margin:0;padding-left:18px;color:var(--mute)"><li>Artist, song and album of the week</li><li>Biggest shifts between your four worlds</li><li>New favourite discoveries and your diversity score</li><li>A short story of your week and next week's mission</li></ul><p class="note">Feed it by rating songs here, or by pasting your recently played list into the chat.</p></div>
   </div>
 </section>
@@ -1000,10 +1011,11 @@ $('q').addEventListener('input',runLib);$('gfilt').addEventListener('click',e=>{
 
 // evolution chart
 const evo=$('evo');const drawEvo=()=>{const W=evo.clientWidth,H=evo.clientHeight;if(!W)return;const L=40,R=W-14,T=14,B=H-28,tot=lib.length;let s='';
- [0,20,40].forEach(v=>{const y=B-(B-T)*v/45;s+=`<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="#ffffff14"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#b7a9b2">${v}%</text>`});
+ [0,20,40,60].forEach(v=>{const y=B-(B-T)*v/60;s+=`<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="#ffffff14"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#b7a9b2">${v}%</text>`});
  for(let w=1;w<=8;w++){const x=L+(R-L)*(w-1)/7;s+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="11" fill="#b7a9b2">${W<420&&w%2===0?'':'W'+w}</text>`}
  s+=`<line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="#ffffff30"/>`;
- per.forEach(([g,n],i)=>{const v=100*n/tot,y=B-(B-T)*v/45;s+=`<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="${G[g][0]}" stroke-opacity=".3" stroke-dasharray="3 6"/><circle cx="${L}" cy="${y}" r="6" fill="${G[g][0]}"/><text x="${L+12}" y="${y+4}" font-size="12" font-weight="600" fill="${G[g][0]}">${WN[g]} ${Math.round(v)}%</text>`});
+ const W1=Object.fromEntries(per.map(([g,n])=>[g,100*n/per.reduce((a,b)=>a+b[1],0)])),EV=[W1,{rnb:51,trap:24,uk:18,afro:7}],mx=60;const yv=v=>B-(B-T)*v/mx,xw=w=>L+(R-L)*w/7;
+ Object.keys(G).forEach(g=>{const pts=EV.map((e,w)=>[xw(w),yv(e[g]||0)]);s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${G[g][0]}" stroke-width="2.5"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${G[g][0]}"/>`).join('');const lp=pts[pts.length-1];s+=`<text x="${lp[0]+10}" y="${lp[1]+4}" font-size="12" font-weight="600" fill="${G[g][0]}">${WN[g]} ${Math.round(EV[EV.length-1][g])}%</text>`});
  evo.innerHTML=s};const roE=new ResizeObserver(drawEvo);roE.observe(evo);
 
 // nav + routing
