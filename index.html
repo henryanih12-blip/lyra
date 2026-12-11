@@ -603,6 +603,7 @@ h3{font-weight:700}
 <section class="page" data-grp="Intelligence" id="replay" data-t="Weekly Replay" data-c="#ffbe3d" hidden>
   <div class="eyebrow">Weekly replay</div><h2>Your story, week by week</h2>
   <p class="sub">A new chapter every Sunday at 5:33 PM. It covers what rose, what faded, your new discoveries and a mission for next week. Every week gets its own look.</p>
+  <div class="chips" style="align-items:center;gap:10px;margin:0 0 18px"><button class="btn pri" id="copy2" type="button">Send my ratings for this week</button><span class="note" id="savestate2" role="status">Ratings you make on this site stay on your phone. Send them before Sunday so your next chapter can use them.</span></div>
   <article class="liner">
     <div class="lsleeve" style="background:conic-gradient(from 140deg at 70% 30%,#2fd3bd,#1f0f50,#9d7bff,#093c4f,#2fd3bd);color:#fff"><span>Week 2 · 29 Nov 2026</span><b>02</b><span>The full picture</span></div>
     <div class="ltext">
@@ -692,7 +693,7 @@ h3{font-weight:700}
   </div>
 </section>
 
-<div class="card" style="margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="note" id="savestate" style="flex:1 1 260px">Your ratings are saved and shape your weekly story and next recommendations.</span><button class="btn" id="copy" type="button">Copy my ratings</button></div>
+<div class="card" style="margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="note" id="savestate" style="flex:1 1 260px">Your ratings are saved and shape your weekly story and next recommendations.</span><button class="btn" id="copy" type="button">Send my ratings</button></div>
 <textarea id="fbtext" class="ask" hidden readonly aria-label="Your ratings" style="width:100%;margin-top:10px;min-height:100px"></textarea>
 <p class="note" style="margin-top:20px">Recommendations and match scores are Lyra's estimates from your profile. Your own songs come from the playlist analysis you shared and may have small spelling errors.</p>
 </main>
@@ -708,7 +709,7 @@ h3{font-weight:700}
 </div>
 <div class="player" id="player">
   <div class="pl-l"><div class="pl-art" id="part"></div><div style="min-width:0"><div class="pl-t" id="pt">Lyra</div><div class="pl-a" id="pa">Your music, understood</div></div></div>
-  <div class="pl-c"><button class="pb" id="prev" type="button" aria-label="Previous song"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg></button><button class="pplay" id="pplay" type="button" aria-label="Play"><svg id="picon" width="20" height="20" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></button><button class="pb" id="next" type="button" aria-label="Next song"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg></button><div class="prog"><span id="pcur">0:00</span><div class="pbar" id="pbar"><i id="pfill"></i></div><span id="pdur">0:30</span></div><audio id="aud" preload="none"></audio></div>
+  <div class="pl-c"><button class="pb" id="prev" type="button" aria-label="Previous song"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg></button><button class="pplay" id="pplay" type="button" aria-label="Play"><svg id="picon" width="20" height="20" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></button><button class="pb" id="next" type="button" aria-label="Next song"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg></button><div class="prog"><span id="pcur">0:00</span><div class="pbar" id="pbar"><i id="pfill"></i></div><span id="pdur">0:00</span></div><audio id="aud" preload="none"></audio></div>
   <div class="pl-r"><button class="btn pri" id="fullbtn" type="button" aria-expanded="false">Full song</button><span id="pr" style="display:contents"></span></div>
   <div class="sheet" id="sheet" hidden><div class="shead"><b>Full song</b><button class="pb" id="shclose" type="button" aria-label="Close">✕</button></div><a class="btn pri" id="appopen" href="https://music.apple.com" target="_blank" rel="noopener" style="width:100%;justify-content:center;min-height:48px;margin:8px 0">Play full song in the Music app</a><div id="sfull"></div><p class="note">The button opens the song in your Music app, where it plays in full. The player below only plays in full if this browser is signed in to Apple Music.</p></div>
 </div>
@@ -915,6 +916,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const G={rnb:['#ff4f87','#5e0f38','R&B'],trap:['#9d7bff','#1f0f50','Trap'],afro:['#ffbe3d','#8f300a','Afro'],uk:['#2fd3bd','#093c4f','UK']};
 const WN={rnb:'R&B and soul',trap:'Melodic trap',afro:'Afrobeats',uk:'UK rap'};
 const hsh=s=>{let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))>>>0;return x};
+const CC=(()=>{try{const m=String(navigator.language||'').match(/-([A-Za-z]{2})$/);const c=m?m[1].toLowerCase():'';return /^(gb|us|ca|au|ie|nz|ng|gh|za|ke|fr|de|es|it|nl|se|no|dk|jp|br|mx|in)$/.test(c)?c:'gb'}catch(_){return 'gb'}})();
 const apple=(t,a)=>'https://music.apple.com/search?term='+encodeURIComponent((t+' '+a).trim());
 const ytm=q=>'https://music.youtube.com/search?q='+encodeURIComponent(q);
 const coverBg=(s,g)=>{const k=hsh(s),[c1,c2]=G[g]||G.rnb,ang=k%360,p=k%4,x=15+k%70,y=15+(k>>3)%70;
@@ -1031,16 +1033,22 @@ window.addEventListener('hashchange',()=>go(location.hash.slice(1)));go(location
 // ratings: localStorage + db
 let DB=null;const did=k=>k.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,120);
 const saveRate=async(k,rec)=>{if(rec)fb[k]=rec;else delete fb[k];try{localStorage.setItem('lyra-r',JSON.stringify(fb))}catch(_){}
- if(DB){try{const d=DB.collection('ratings').doc(did(k));if(rec)await d.set(rec);else await d.delete();$('savestate').textContent='Saved. Lyra will use this in your weekly story.'}catch(err){$('savestate').textContent='Saved on this device. Use Copy my ratings to send them to me.'}}};
+ if(DB){try{const d=DB.collection('ratings').doc(did(k));if(rec)await d.set(rec);else await d.delete();$('savestate').textContent='Saved. Lyra will use this in your weekly story.'}catch(err){$('savestate').textContent='Saved on this device. Use Send my ratings to send them to me.'}}
+ else $('savestate').textContent='Saved on this phone. Tap Send my ratings so Sunday\'s Weekly Replay can use it.'};
 document.addEventListener('change',e=>{const s=e.target.closest('select.rate');if(!s)return;const k=s.dataset.k;s.classList.toggle('set',!!s.value);
  document.querySelectorAll('select.rate').forEach(x=>{if(x!==s&&x.dataset.k===k){x.value=s.value;x.classList.toggle('set',!!s.value)}});
  saveRate(k,s.value?{title:s.dataset.t,artist:s.dataset.a,rating:s.value,label:RATE.find(r=>r[0]===s.value)[1],list:s.dataset.l,at:new Date().toISOString()}:null)});
 (async()=>{try{const c=window.claude&&await window.claude.use('db');if(!c)return;DB=c;const snap=await DB.collection('ratings').get();const docs=(snap&&(snap.docs||snap))||[];
  for(const d of docs){const v=typeof d.data==='function'?d.data():(d.data||d);if(v&&v.title){const k=key(v.title,v.artist);fb[k]=v}}
  document.querySelectorAll('select.rate').forEach(x=>{const v=(fb[x.dataset.k]||{}).rating||(fb[x.dataset.k]||{}).r||'';x.value=v;x.classList.toggle('set',!!v)})}catch(_){}})();
-$('copy').addEventListener('click',async()=>{const ks=Object.keys(fb);if(!ks.length){$('savestate').textContent='Rate a few songs first.';return}
- const txt='My Lyra ratings:\n'+ks.map(k=>`${k}: ${fb[k].label||fb[k].rating}`).join('\n');
- try{await navigator.clipboard.writeText(txt);$('savestate').textContent='Copied. Paste it to me in the chat.'}catch(_){const t=$('fbtext');t.hidden=false;t.value=txt;t.select()}});
+const ratingsTxt=()=>{const ks=Object.keys(fb);if(!ks.length)return '';let tl={};try{tl=JSON.parse(localStorage.getItem('lyra-t')||'{}')}catch(_){}
+ const tv=Object.values(tl).filter(v=>v&&v.title&&v.tier);
+ return 'My Lyra ratings ('+new Date().toISOString().slice(0,10)+'):\n'+ks.map(k=>`${k}: ${fb[k].label||fb[k].rating||fb[k].r}`).join('\n')+(tv.length?'\n\nMy Hall of Fame tiers:\n'+tv.map(v=>`${v.title} | ${v.artist}: ${v.tier}`).join('\n'):'')};
+const sendRatings=async el=>{const txt=ratingsTxt();if(!txt){el.textContent='Rate a few songs first.';return}
+ if(navigator.share){try{await navigator.share({title:'My Lyra ratings',text:txt});el.textContent='Sent. Paste it into the Lyra chat with Claude and Sunday\'s chapter will use it.';return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(txt);el.textContent='Copied. Paste it into the Lyra chat with Claude and Sunday\'s chapter will use it.'}catch(_){const t=$('fbtext');t.hidden=false;t.value=txt;t.select();el.textContent='Copy the text below and paste it into the Lyra chat with Claude.'}};
+$('copy').addEventListener('click',()=>sendRatings($('savestate')));
+if($('copy2'))$('copy2').addEventListener('click',()=>sendRatings($('savestate2')));
 
 // DJ
 const djEx=['Play something like Mary J. Blige but from a modern artist','Give me music for a late-night drive','Find African songs with the same vibe as my favourite R&B','A set that slowly moves from R&B to melodic trap','Five artists that could become my favourites','Surprise me','Find me unreleased Young Thug songs'];
@@ -1184,19 +1192,19 @@ document.addEventListener('change',e=>{if(e.target.closest('select.rate:not([dat
 // load tiers from db
 (async()=>{try{const c=window.claude&&await window.claude.use('db');if(!c)return;const snap=await c.collection('tiers').get();const docs=(snap&&(snap.docs||snap))||[];for(const d of docs){const v=typeof d.data==='function'?d.data():(d.data||d);if(v&&v.title)tiers[key(v.title,v.artist)]=v}drawTiers();runRank();refreshIntel()}catch(_){}})();
 
-// ---------- web playback (iTunes previews + Apple Music embed) ----------
+// ---------- web playback (Apple Music embed) ----------
 const aud=$('aud');const cache={};let reqN=0;
-const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:30';
+const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
 const lookup=(t,a)=>{const k=t+'|'+a;if(cache[k]&&cache[k].trackId)return Promise.resolve(cache[k]);if(window.findTrack2)return window.findTrack2(t,a);return new Promise(res=>{const cb='itcb'+(++reqN);const sc=document.createElement('script');const done=v=>{delete window[cb];sc.remove();cache[k]=v;res(v)};
  window[cb]=d=>{const r=(d&&d.results)||[];const al=a.toLowerCase().split(/ ft\.| & |,/)[0].trim();done(r.find(x=>(x.artistName||'').toLowerCase().includes(al))||r[0]||null)};
  sc.onerror=()=>done(null);setTimeout(()=>{if(window[cb])done(null)},8000);
- sc.src='https://itunes.apple.com/search?entity=song&limit=5&country=gb&callback='+cb+'&term='+encodeURIComponent(t+' '+a.replace(/ ft\..*/,''));document.head.appendChild(sc)})};
+ sc.src='https://itunes.apple.com/search?entity=song&limit=5&country='+CC+'&callback='+cb+'&term='+encodeURIComponent(t+' '+a.replace(/ ft\..*/,''));document.head.appendChild(sc)})};
 const setIcon=p=>{$('picon').innerHTML=p?'<rect x="3" y="2" width="3" height="10" fill="currentColor"/><rect x="8" y="2" width="3" height="10" fill="currentColor"/>':'<path d="M3 1.5v11l9-5.5z" fill="currentColor"/>';$('pplay').setAttribute('aria-label',p?'Pause':'Play')};
 let curTrack=null;
 let loadTrack=async(auto)=>{if(NI<0)return;const [t,a]=Q[NI];const me=NI;$('full').innerHTML='<span class="note">Finding the song...</span>';
  const r=await lookup(t,a);if(me!==NI)return;curTrack=r;
  if(!r){$('full').innerHTML='';aud.removeAttribute('src');setIcon(false);if(window.fsApple)window.fsApple(null);return}
- const emb=`<iframe allow="autoplay *; encrypted-media *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation" src="${r.trackId?'https://embed.music.apple.com/gb/song/'+encodeURIComponent(String(r.trackId)):'about:blank'}" title="Apple Music full song player"></iframe>`;if(!$('sheet').hidden){$('sfull').innerHTML=emb;$('appopen').href=String(r.trackViewUrl||'').startsWith('https://')?r.trackViewUrl:apple(t,a)}else $('sfull').dataset.emb='1';
+ const emb=`<iframe allow="autoplay *; encrypted-media *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation" src="${r.trackId?'https://embed.music.apple.com/'+CC+'/song/'+encodeURIComponent(String(r.trackId)):'about:blank'}" title="Apple Music full song player"></iframe>`;if(!$('sheet').hidden){$('sfull').innerHTML=emb;$('appopen').href=String(r.trackViewUrl||'').startsWith('https://')?r.trackViewUrl:apple(t,a)}else $('sfull').dataset.emb='1';
  $('full').innerHTML='';
  if(r.artworkUrl100){const art=`url("${String(r.artworkUrl100).replace('100x100','600x600')}") center/cover`;$('part').style.background=art;$('nart2').style.background=art}
  aud.removeAttribute('src');if(window.fsApple)window.fsApple(r)};
@@ -1207,18 +1215,18 @@ aud.addEventListener('timeupdate',()=>{$('pfill').style.width=(100*aud.currentTi
 aud.addEventListener('ended',()=>setNow(NI+1,true));
 $('pbar').addEventListener('click',e=>{const r=$('pbar').getBoundingClientRect();if(aud.duration)aud.currentTime=aud.duration*(e.clientX-r.left)/r.width});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('input,textarea,select,button')){e.preventDefault();$('pplay').click()}});
-const setApp=()=>{const u=curTrack&&String(curTrack.trackViewUrl||'');$('appopen').href=u.startsWith('https://')?u:(NI>=0?apple(Q[NI][0],Q[NI][1]):'https://music.apple.com')};
-$('fullbtn').addEventListener('click',()=>{setApp();const s=$('sheet');s.hidden=!s.hidden;$('fullbtn').setAttribute('aria-expanded',String(!s.hidden));if(!s.hidden){aud.pause();if(curTrack)$('sfull').innerHTML=`<iframe allow="autoplay *; encrypted-media *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/gb/song/${encodeURIComponent(String(curTrack.trackId))}" title="Apple Music full song player"></iframe>`;else $('sfull').innerHTML='<p class="note">Pick a song first.</p>'}else $('sfull').innerHTML=''});
+const setApp=()=>{const u=curTrack?String(curTrack.trackViewUrl||''):'';$('appopen').href=u.startsWith('https://')?u:(NI>=0?apple(Q[NI][0],Q[NI][1]):'https://music.apple.com')};
+$('fullbtn').addEventListener('click',()=>{setApp();const s=$('sheet');s.hidden=!s.hidden;$('fullbtn').setAttribute('aria-expanded',String(!s.hidden));if(!s.hidden){aud.pause();if(curTrack)$('sfull').innerHTML=`<iframe allow="autoplay *; encrypted-media *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/${CC}/song/${encodeURIComponent(String(curTrack.trackId))}" title="Apple Music full song player"></iframe>`;else $('sfull').innerHTML='<p class="note">Pick a song first.</p>'}else $('sfull').innerHTML=''});
 $('shclose').addEventListener('click',()=>$('fullbtn').click());
 // ---------- search any song ----------
 const itunesJsonp=(term,limit)=>new Promise(res=>{const cb='its'+(++reqN);const sc=document.createElement('script');const done=v=>{delete window[cb];sc.remove();res(v)};
  window[cb]=d=>done((d&&d.results)||[]);sc.onerror=()=>done(null);setTimeout(()=>{if(window[cb])done(null)},6000);
- sc.src='https://itunes.apple.com/search?media=music&entity=song&country=gb&limit='+limit+'&callback='+cb+'&term='+encodeURIComponent(term);document.head.appendChild(sc)});
+ sc.src='https://itunes.apple.com/search?media=music&entity=song&country='+CC+'&limit='+limit+'&callback='+cb+'&term='+encodeURIComponent(term);document.head.appendChild(sc)});
 const deezer=(term,limit)=>new Promise(res=>{const cb='dz'+(++reqN);const sc=document.createElement('script');const done=v=>{delete window[cb];sc.remove();res(v)};
  window[cb]=d=>done(((d&&d.data)||[]).map(x=>({trackId:null,trackName:x.title,artistName:x.artist&&x.artist.name,collectionName:x.album&&x.album.title,artworkUrl100:x.album&&x.album.cover_big,previewUrl:x.preview,primaryGenreName:'Song',src:'deezer'})));sc.onerror=()=>done(null);setTimeout(()=>{if(window[cb])done(null)},7000);
  sc.src='https://api.deezer.com/search?output=jsonp&limit='+limit+'&callback='+cb+'&q='+encodeURIComponent(term);document.head.appendChild(sc)});
 const itunes=async(term,limit)=>{const r=await itunesRaw(term,limit);if(r&&r.length)return r;const d=await deezer(term,limit);return d&&d.length?d:r};
-const itunesRaw=async(term,limit)=>{try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),6000);const r=await fetch('https://itunes.apple.com/search?media=music&entity=song&country=gb&limit='+limit+'&term='+encodeURIComponent(term),{signal:ctl.signal});clearTimeout(tm);if(r.ok){const d=await r.json();return d.results||[]}}catch(_){}return itunesJsonp(term,limit)};
+const itunesRaw=async(term,limit)=>{try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),6000);const r=await fetch('https://itunes.apple.com/search?media=music&entity=song&country='+CC+'&limit='+limit+'&term='+encodeURIComponent(term),{signal:ctl.signal});clearTimeout(tm);if(r.ok){const d=await r.json();return d.results||[]}}catch(_){}return itunesJsonp(term,limit)};
 const gOf=x=>{const g=String(x.primaryGenreName||'').toLowerCase();return /afro|african|world/.test(g)?'afro':/hip|rap/.test(g)?'trap':/uk|grime|drill/.test(g)?'uk':'rnb'};
 let SR=[];
 const doSearch=async term=>{term=term.trim();if(!term)return;go('search');window.scrollTo({top:0});$('sh').textContent='Results for "'+term+'"';$('ss').textContent='Searching Apple Music...';$('sres').innerHTML='';
@@ -1252,7 +1260,7 @@ pp.addEventListener('click',async()=>{if(mkReady()){if(MK.playbackState===2)MK.p
  if(!aud.src){await loadTrack(true);return}if(aud.paused){try{await aud.play()}catch(_){}}else aud.pause()});
 const _fb=$('fullbtn');const fbn=_fb.cloneNode(true);_fb.replaceWith(fbn);
 fbn.addEventListener('click',async()=>{if(MK){if(!MK.isAuthorized){try{await MK.authorize()}catch(_){}}fbn.textContent=MK.isAuthorized?'Apple Music on':'Connect Apple Music';if(MK.isAuthorized)mkPlay();return}
- setApp();const s=$('sheet');s.hidden=!s.hidden;fbn.setAttribute('aria-expanded',String(!s.hidden));if(!s.hidden){aud.pause();$('sfull').innerHTML=curTrack?`<iframe allow="autoplay *; encrypted-media *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/gb/song/${encodeURIComponent(String(curTrack.trackId))}" title="Apple Music full song player"></iframe>`:'<p class="note">Pick a song first.</p>'}else $('sfull').innerHTML=''});
+ setApp();const s=$('sheet');s.hidden=!s.hidden;fbn.setAttribute('aria-expanded',String(!s.hidden));if(!s.hidden){aud.pause();$('sfull').innerHTML=curTrack?`<iframe allow="autoplay *; encrypted-media *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/${CC}/song/${encodeURIComponent(String(curTrack.trackId))}" title="Apple Music full song player"></iframe>`:'<p class="note">Pick a song first.</p>'}else $('sfull').innerHTML=''});
 
 setNow(0,false);
 
@@ -1374,9 +1382,9 @@ $('moreclose').addEventListener('click',()=>$('more').hidden=true);$('more').add
 new MutationObserver(markTab).observe(document.querySelector('main'),{attributes:true,subtree:true,attributeFilter:['hidden']});markTab();
 // ===== full songs: Apple Music player inside the now-playing screen (no 30s clip) =====
 {const box=$('fsapple');let curId='';
- window.fsApple=r=>{const id=r&&r.trackId?String(r.trackId):'';const u=r&&String(r.trackViewUrl||'');$('fsfull').href=u.startsWith('https://')?u:(NI>=0?apple(Q[NI][0],Q[NI][1]):'https://music.apple.com');
+ window.fsApple=r=>{const id=r&&r.trackId?String(r.trackId):'';const u=r?String(r.trackViewUrl||''):'';$('fsfull').href=u.startsWith('https://')?u:(NI>=0?apple(Q[NI][0],Q[NI][1]):'https://music.apple.com');
   if(!id){curId='';box.innerHTML='<div class="note">Couldn\'t load this one from Apple Music just now.<br><button class="btn" type="button" id="amretry" style="margin-top:10px">Try again</button></div>';return}
-  if(id===curId)return;curId=id;box.innerHTML=`<iframe id="fsframe" allow="autoplay *; encrypted-media *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/gb/song/${encodeURIComponent(id)}" title="Apple Music full song player"></iframe>`};
+  if(id===curId)return;curId=id;box.innerHTML=`<iframe id="fsframe" allow="autoplay *; encrypted-media *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/${CC}/song/${encodeURIComponent(id)}" title="Apple Music full song player"></iframe>`};
  box.addEventListener('click',async e=>{if(!e.target.closest('#amretry')||NI<0)return;box.innerHTML='<p class="note">Finding the song...</p>';const [t,a]=Q[NI];const k=t+'|'+a;delete cache[k];const v=await appleTrack(t,a);if(v){curTrack=v;curId='';window.fsApple(v)}else window.fsApple(null)});
  // when you tap play inside the Apple player, start the lyrics clock
  window.addEventListener('blur',()=>setTimeout(()=>{const f=document.activeElement;if(f&&f.id==='fsframe'){if(!CLK.run){clkSet(CLK.off);lyIdx=-2;lyRender()}}},0));
