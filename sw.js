@@ -1,6 +1,6 @@
 // Lyra offline cache: the app opens instantly and album covers you've seen load from the phone.
-const SHELL = 'lyra-shell-v1', ART = 'lyra-art-v1', FONTS = 'lyra-fonts-v1';
-const SHELL_FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const SHELL = 'lyra-shell-v2', ART = 'lyra-art-v1', FONTS = 'lyra-fonts-v1';
+const SHELL_FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'cover-sp1der.jpg', 'cover-smurk-atl-pluto.jpg'];
 const ART_MAX = 1500;
 
 self.addEventListener('install', e => {
