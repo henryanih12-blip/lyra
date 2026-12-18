@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><style>html,body{background:#1b1a1f}</style><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lyra</title>
 <script src="token.js"></script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lyra"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#040205">
@@ -481,6 +481,14 @@ h3{font-weight:700}
 }
 
 /* ===== LOOK v5: one finished glass style across every page ===== */
+.artfx{position:absolute;inset:0;border-radius:inherit;background-size:cover;background-position:center;opacity:0;transform:scale(1.03);transition:opacity .38s ease,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:1}
+.artfx.on{opacity:1;transform:none}
+#boot{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#1b1a1f;transition:opacity .45s ease,visibility .45s}
+#boot.out{opacity:0;visibility:hidden}
+#boot div{display:grid;justify-items:center;gap:14px;color:#fff;font:800 22px Unbounded,Inter,sans-serif;letter-spacing:-.01em}
+#boot svg{width:64px;height:64px;animation:bootp 1.6s ease-in-out infinite}
+@keyframes bootp{50%{transform:scale(1.06);filter:drop-shadow(0 0 18px #ff4f8766)}}
+@media(prefers-reduced-motion:reduce){#boot svg{animation:none}.artfx{transition:none}}
 :root{--r-lg:24px;--r-md:18px;--r-sm:12px;--sp:20px;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.5,1)}
 /* page titles: one size, one rhythm */
 .page>.eyebrow{font:600 13px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--acc);margin:0 0 8px}
@@ -555,6 +563,7 @@ button:active,.btn:active,.mix:active,.mtile:active,.plc:active,a.cover:active,.
 }
 @media(prefers-reduced-motion:reduce){.page.enter,.fsp:not([hidden]){animation:none!important}.cover i.ld:after,.mrow i.ld:after,.ab i.ld:after,.skl:after{animation:none}button:active,.btn:active{transform:none!important}}
 </style></head><body>
+<div id="boot" aria-hidden="true"><div><svg viewBox="0 0 30 30"><path d="M8 6 L15 3 L22 6 M8 6 L10 24 M22 6 L20 24 M10 24 L20 24 M15 3 L15 24" stroke="#fff" stroke-width="1.5" fill="none"/><circle cx="15" cy="3" r="2.6" fill="#fff"/><circle cx="8" cy="6" r="2" fill="#9d7bff"/><circle cx="22" cy="6" r="2" fill="#2fd3bd"/><circle cx="10" cy="24" r="2" fill="#ffbe3d"/><circle cx="20" cy="24" r="2" fill="#ff4f87"/></svg>Lyra</div></div>
 <div class="glow" id="glow"></div>
 <div class="app">
 <aside>
@@ -1342,7 +1351,11 @@ setNow(0,false);
 // ===== UI 100x: real artwork, ambient colour, full-screen player, tab bar =====
 const nrm=x=>String(x||'').toLowerCase().replace(/\(.*?\)|\[.*?\]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const bestMatch=(r,t,a)=>{const tt=nrm(t),al=nrm(String(a).split(/ ft\.| feat\.| & |,/)[0]);let best=null,bs=-1;for(const x of r){const xt=nrm(x.trackName),xa=nrm(x.artistName);let sc=0;if(xt===tt)sc+=10;else if(xt.startsWith(tt)||tt.startsWith(xt))sc+=6;else if(xt.includes(tt)||tt.includes(xt))sc+=3;if(xa.includes(al)||al.includes(xa))sc+=5;if(sc>bs){bs=sc;best=x}}return best};
-const findTrack=async(t,a)=>{const k=t+'|'+a;if(typeof AMC!=='undefined'&&AMC[k])return AMC[k];if(k in cache)return cache[k];const r=await itunes(t+' '+String(a).replace(/ ft\..*| & .*/,''),10);let v=null;if(r&&r.length)v=bestMatch(r,t,a);cache[k]=v;return v};
+let ARTC={};try{ARTC=JSON.parse(localStorage.getItem('lyra-art-v1')||'{}')}catch(_){}
+let artSaveT=0;const artSave=()=>{clearTimeout(artSaveT);artSaveT=setTimeout(()=>{try{localStorage.setItem('lyra-art-v1',JSON.stringify(ARTC))}catch(_){}},800)};
+const artKey=(t,a)=>t+'|'+a;
+const findTrack=async(t,a)=>{const k=t+'|'+a;if(typeof AMC!=='undefined'&&AMC[k])return AMC[k];if(ARTC[k])return {artworkUrl100:ARTC[k]};if(ARTC[k]==='')return null;if(k in cache)return cache[k];const r=await itunes(t+' '+String(a).replace(/ ft\..*| & .*/,''),10);let v=null;if(r&&r.length)v=bestMatch(r,t,a);cache[k]=v;
+ const u=v&&String(v.artworkUrl100||'').replace(/\d+x\d+bb/,'600x600bb');if(u&&u.startsWith('https://')){ARTC[k]=u;artSave()}else if(Array.isArray(r)&&!v){ARTC[k]='';artSave()}return v};
 // reliable Apple Music lookup for playback (iTunes only, retries, remembered on this device)
 const LS='lyra-am-v1';let AMC={};try{AMC=JSON.parse(localStorage.getItem(LS)||'{}')}catch(_){}
 const amSave=()=>{try{localStorage.setItem(LS,JSON.stringify(AMC))}catch(_){}};
@@ -1357,9 +1370,13 @@ const appleTrack=async(t,a)=>{const k=t+'|'+a;if(AMC[k])return AMC[k];const c=ca
   if(b){const v=slim(b);AMC[k]=v;cache[k]=v;amSave();return v}}
  return null};
 window.findTrack2=appleTrack;const big=u=>String(u||'').replace(/\d+x\d+bb/,'600x600bb');
-const artQ=[];let artBusy=0;const pump=()=>{while(artBusy<2&&artQ.length){const job=artQ.shift();artBusy++;findTrack(job.t,job.a).then(v=>{const u=v&&big(v.artworkUrl100);if(u&&u.startsWith('https://'))job.set(u)}).catch(()=>{}).finally(()=>{artBusy--;pump()})}};
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const j=e.target._job;if(j){artQ.push(j);pump()}})},{rootMargin:'300px'});
-const withArt=(el,u)=>{const img=new Image();img.onload=()=>{el.style.backgroundImage=`url("${u}")`;el.style.backgroundSize='cover';el.style.backgroundPosition='center'};img.src=u};
+const artQ=[];let artBusy=0;const pump=()=>{while(artBusy<4&&artQ.length){const job=artQ.shift();artBusy++;findTrack(job.t,job.a).then(v=>{const u=v&&big(v.artworkUrl100);if(u&&u.startsWith('https://'))job.set(u)}).catch(()=>{}).finally(()=>{artBusy--;pump()})}};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const j=e.target._job;if(!j)return;const hit=ARTC[artKey(j.t,j.a)];if(hit){j.set(hit);return}if(hit==='')return;artQ.push(j);pump()})},{rootMargin:'600px'});
+const withArt=(el,u)=>{if(!el||el._art===u)return;el._art=u;const t0=performance.now();const img=new Image();img.decoding='async';
+ const fin=()=>{el.style.backgroundImage=`url("${u}")`;el.style.backgroundSize='cover';el.style.backgroundPosition='center';el.classList.remove('ld')};
+ img.onload=()=>{if(performance.now()-t0<90||matchMedia('(prefers-reduced-motion: reduce)').matches||!el.isConnected){fin();return}
+  if(getComputedStyle(el).position==='static')el.style.position='relative';const o=document.createElement('span');o.className='artfx';o.style.backgroundImage=`url("${u}")`;el.appendChild(o);
+  requestAnimationFrame(()=>o.classList.add('on'));setTimeout(()=>{fin();o.remove()},420)};img.src=u};
 const decorate=()=>{
  document.querySelectorAll('a.cover:not([data-ad])').forEach(c=>{c.dataset.ad=1;const i=c.querySelector('i');c._job={t:c.dataset.t,a:c.dataset.a,set:u=>{withArt(i,u);c.classList.add('real')}};io.observe(c)});
  document.querySelectorAll('.mrow:not([data-ad])').forEach(m=>{m.dataset.ad=1;const b=m.querySelector('b'),s=m.querySelector('small'),i=m.querySelector('i');if(!b||!s||!i)return;m._job={t:b.textContent,a:s.textContent,set:u=>withArt(i,u)};io.observe(m)});
@@ -1564,10 +1581,18 @@ document.querySelectorAll('#mixes .mix').forEach(m=>{const g=m.dataset.mix;const
 
 // loading placeholders: covers shimmer until their artwork arrives
 {const SEL='a.cover i,.mrow i,.ab i';const born=new WeakMap();
- const scan=()=>{const p=pages.find(x=>!x.hidden);if(!p)return;p.querySelectorAll(SEL).forEach(i=>{if(i.classList.contains('ld')||born.has(i))return;if(/url\(/.test(i.style.backgroundImage))return;born.set(i,Date.now());i.classList.add('ld')})};
- setInterval(()=>{document.querySelectorAll('.ld').forEach(i=>{if(/url\(/.test(i.style.backgroundImage)||Date.now()-(born.get(i)||0)>9000)i.classList.remove('ld')})},800);
+ const scan=()=>{const p=pages.find(x=>!x.hidden);if(!p)return;p.querySelectorAll(SEL).forEach(i=>{if(i.classList.contains('ld')||born.has(i))return;if(i._art||/url\(/.test(i.style.backgroundImage))return;born.set(i,Date.now());i.classList.add('ld')})};
+ setInterval(()=>{document.querySelectorAll('.ld').forEach(i=>{if(i._art||/url\(/.test(i.style.backgroundImage)||Date.now()-(born.get(i)||0)>9000)i.classList.remove('ld')})},800);
  let sT=0;new MutationObserver(()=>{clearTimeout(sT);sT=setTimeout(scan,150)}).observe(document.querySelector('main'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});scan()}
 
+
+// launch: hold a calm splash until the first screen of covers is in, then fade into the app
+{const boot=$('boot');const t0=performance.now();
+ const ready=()=>{const p=pages.find(x=>!x.hidden);if(!p)return true;const els=[...p.querySelectorAll('a.cover i,.mix .mx i,.nfy .nbg i,.ab i')].filter(i=>{const r=i.getBoundingClientRect();return r.width&&r.top<innerHeight&&r.bottom>0}).slice(0,10);
+  return els.every(i=>i._art||ARTC[artKey((i.closest('[data-t]')||{}).dataset?.t,(i.closest('[data-a]')||{}).dataset?.a)]==='')};
+ const tick=()=>{const dt=performance.now()-t0;if(dt>350&&(ready()||dt>1400)){boot.classList.add('out');setTimeout(()=>boot.remove(),600);return}setTimeout(tick,80)};
+ document.fonts&&document.fonts.ready.then(()=>{});tick()}
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
 </body></html>
