@@ -704,6 +704,17 @@ button:active,.btn:active,.mix:active,.mtile:active,.plc:active,a.cover:active,.
   <p class="sub">A new chapter every Sunday at 5:33 PM. It covers what rose, what faded, your new discoveries and a mission for next week. Every week gets its own look.</p>
   <div class="chips" style="align-items:center;gap:10px;margin:0 0 18px"><button class="btn pri" id="copy2" type="button">Send my ratings for this week</button><span class="note" id="savestate2" role="status">Ratings you make on this site stay on your phone. Send them before Sunday so your next chapter can use them.</span></div>
   <article class="liner">
+    <div class="lsleeve" style="background:conic-gradient(from 300deg at 40% 60%,#9d7bff,#140626,#ffbe3d,#3a0f2e,#9d7bff);color:#fff"><span>Week 3 · 20 Dec 2026</span><b>03</b><span>The Atlanta surge</span></div>
+    <div class="ltext">
+      <h3>Atlanta takes the wheel</h3>
+      <p>Two new playlists came in this week: Sp1deR (82 songs) and Smurk x ATL Pluto (240). That's 233 songs that weren't in Lyra before, and your library is now 950 different songs.</p>
+      <p><b>Rising:</b> melodic trap jumped from 24% to 43%, and it's now your biggest world. Sp1deR is a deep dive into Young Thug, who sings on 64 of its 82 songs. Smurk x ATL Pluto spreads across Lil Baby, Future and Lil Durk.</p>
+      <p><b>Fading, in share only:</b> R&amp;B went from 51% to 39%, UK rap from 18% to 13% and Afrobeats from 7% to 5%. You didn't remove anything from those worlds. Trap just grew around them.</p>
+      <div class="pills"><span class="pill" style="color:var(--violet)">Artist of the week: Young Thug</span><span class="pill" style="color:var(--gold)">Song of the week: Halftime by Young Thug</span><span class="pill" style="color:var(--teal)">New this week: 233 songs</span><span class="pill" style="color:var(--rose)">Diversity: 4 of 4 worlds, wider gap</span></div>
+      <p class="note" style="margin-top:12px"><b>Next week's mission:</b> give your other worlds a turn. Play UK Wavy: After Hours and Afro Wave: All Night, rate 5 songs from each, then tap Send my ratings for this week.</p>
+    </div>
+  </article>
+  <article class="liner">
     <div class="lsleeve" style="background:conic-gradient(from 140deg at 70% 30%,#2fd3bd,#1f0f50,#9d7bff,#093c4f,#2fd3bd);color:#fff"><span>Week 2 · 29 Nov 2026</span><b>02</b><span>The full picture</span></div>
     <div class="ltext">
       <h3>The archive and the everyday</h3>
@@ -731,7 +742,7 @@ button:active,.btn:active,.mix:active,.mtile:active,.plc:active,a.cover:active,.
     <div class="card"><h3>Fatigue detector</h3><div id="fat" class="note">Nothing wearing thin yet. Songs you mark "another chance later" or "only in moods" show up here.</div></div>
   </div>
   <div class="g2">
-    <div class="card"><h3>Taste evolution</h3><div class="fig"><svg id="evo"></svg></div><p class="note">Week 1 was a small sample. Week 2 is your full library of 717 songs, so this is the true starting line.</p></div>
+    <div class="card"><h3>Taste evolution</h3><div class="fig"><svg id="evo"></svg></div><p class="note">Three weeks so far. Week 1 was a small sample; weeks 2 and 3 use your full library.</p></div>
     <div class="card"><h3>Coming in each chapter</h3><ul style="margin:0;padding-left:18px;color:var(--mute)"><li>Artist, song and album of the week</li><li>Biggest shifts between your four worlds</li><li>New favourite discoveries and your diversity score</li><li>A short story of your week and next week's mission</li></ul><p class="note">Feed it by rating songs here, or by pasting your recently played list into the chat.</p></div>
   </div>
 </section>
@@ -1115,7 +1126,7 @@ const evo=$('evo');const drawEvo=()=>{const W=evo.clientWidth,H=evo.clientHeight
  [0,20,40,60].forEach(v=>{const y=B-(B-T)*v/60;s+=`<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="#ffffff14"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#b7a9b2">${v}%</text>`});
  for(let w=1;w<=8;w++){const x=L+(R-L)*(w-1)/7;s+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="11" fill="#b7a9b2">${W<420&&w%2===0?'':'W'+w}</text>`}
  s+=`<line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="#ffffff30"/>`;
- const W1=Object.fromEntries(per.map(([g,n])=>[g,100*n/per.reduce((a,b)=>a+b[1],0)])),EV=[W1,{rnb:51,trap:24,uk:18,afro:7}],mx=60;const yv=v=>B-(B-T)*v/mx,xw=w=>L+(R-L)*w/7;
+ const W1=Object.fromEntries(per.map(([g,n])=>[g,100*n/per.reduce((a,b)=>a+b[1],0)])),EV=[W1,{rnb:51,trap:24,uk:18,afro:7},{rnb:39,trap:43,uk:13,afro:5}],mx=60;const yv=v=>B-(B-T)*v/mx,xw=w=>L+(R-L)*w/7;
  Object.keys(G).forEach(g=>{const pts=EV.map((e,w)=>[xw(w),yv(e[g]||0)]);s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${G[g][0]}" stroke-width="2.5"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${G[g][0]}"/>`).join('');const lp=pts[pts.length-1];s+=`<text x="${lp[0]+10}" y="${lp[1]+4}" font-size="12" font-weight="600" fill="${G[g][0]}">${WN[g]} ${Math.round(EV[EV.length-1][g])}%</text>`});
  evo.innerHTML=s};const roE=new ResizeObserver(drawEvo);roE.observe(evo);
 
